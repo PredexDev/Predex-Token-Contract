@@ -4,16 +4,15 @@ pragma solidity 0.8.32;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {ERC20Burnable} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
-import {Ownable, Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 
-contract PredexToken is ERC20, ERC20Burnable, Ownable2Step {
+contract PredexToken is ERC20, ERC20Burnable {
     uint256 public constant projectDevReserve = 4_800_000_000 ether;
     uint256 public constant ecosystemRewardsReserve = 3_000_000_000 ether;
     uint256 public constant marketingReserve = 8_000_000_000 ether;
     uint256 public constant stakingReserve = 1_200_000_000 ether;
     uint256 public constant liquidityReserve = 3_000_000_000 ether;
 
-    constructor() ERC20("PreDEX", "PRDX") Ownable(0xD70d42541442c5346E23ad0c9ea4ac920CD86aF8) {
+    constructor() ERC20("PreDEX", "PRDX") {
         _mint(0xD70d42541442c5346E23ad0c9ea4ac920CD86aF8, projectDevReserve);
         _mint(0xbbE49D16F2230F8E77A3fCEFafc5FA4D6d5B16b3, ecosystemRewardsReserve);
         _mint(0x95379217e5f5AFA92A87db01F9F9a2584d25B433, marketingReserve);
